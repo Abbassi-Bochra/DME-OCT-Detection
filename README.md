@@ -24,20 +24,21 @@ OCT2017 has no severity labels, so the project does DME **detection**, not sever
 
 Weakest class: DRUSEN (sensitivity 0.739). Limits: single split, small sample, no focal-vs-cross-entropy ablation, CIs treat images as independent. Details in the report.
 
-![confusion](results/fig_confusion.png)
-![gradcam](results/fig_gradcam_correct.png)
+![confusion](fig_confusion.png)
+![gradcam](fig_gradcam_correct.png)
 
-## Repository
-- `notebooks/DME_OCT_Jupyter.ipynb` – code used for the reported results (local Jupyter)
-- `notebooks/DME_OCT_Detection.ipynb` – Google Colab version
-- `results/` – metrics, per-fold CSV, split, figures
-- `presentation/` – slides and speech
-- `docs/` – report (add the exported PDF here)
+## Files
+- `DME_OCT_Jupyter.ipynb` – code used for the reported results (local Jupyter)
+- `DME_OCT_Detection.ipynb` – Google Colab version
+- `DME_OCT_Presentation.pptx` – presentation (speech in the speaker notes)
+- `results_summary.txt`, `cv_per_fold.csv`, `split.csv` – metrics, per-fold results, patient-level split
+- `fig_*.png` – figures (samples, training curves, confusion matrix, Grad-CAM)
+- `requirements.txt` – Python packages
 
 ## Run
 ```bash
 pip install -r requirements.txt
-jupyter notebook notebooks/DME_OCT_Jupyter.ipynb
+jupyter notebook DME_OCT_Jupyter.ipynb
 ```
 Set `QUICK_TEST = True` for a short test, `False` for the real run. The data is downloaded with `kagglehub` (`paultimothymooney/kermany2018`; a Kaggle account may be required). Training is resumable: finished folds are skipped on restart.
 
