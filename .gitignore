@@ -1,0 +1,5 @@
+__pycache__/
+.ipynb_checkpoints/
+*.weights.h5
+dme_data/
+*.zip
