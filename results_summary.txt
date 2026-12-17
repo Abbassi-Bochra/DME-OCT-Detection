@@ -1,0 +1,42 @@
+FULL EXPERIMENT
+
+Images per split:
+label   CNV  DME  DRUSEN  NORMAL   All
+fold                                  
+fold 1  114   83      73     371   641
+fold 2  114   83      73     370   640
+fold 3  114   82      73     371   640
+fold 4  113   83      72     371   639
+fold 5  113   82      73     371   639
+test    143  103      92     463   801
+All     711  516     456    2317  4000
+
+5-fold cross-validation (mean ± std):
+model              DenseNet121 EfficientNetB3
+accuracy         0.911 ± 0.015  0.899 ± 0.013
+balanced_acc     0.855 ± 0.024  0.840 ± 0.020
+macro_F1         0.862 ± 0.024  0.844 ± 0.020
+macro_AUC        0.974 ± 0.005  0.969 ± 0.008
+DME_sensitivity  0.879 ± 0.039  0.855 ± 0.047
+DME_specificity  0.983 ± 0.009  0.983 ± 0.008
+
+Best backbone: DenseNet121
+
+Test set (5-model ensemble):
+  accuracy: 0.930
+  balanced_acc: 0.888
+  macro_F1: 0.894
+  macro_AUC: 0.981
+  DME_sensitivity: 0.903
+  DME_specificity: 0.987
+
+              precision    recall  f1-score   support
+
+         CNV      0.912     0.937     0.924       143
+         DME      0.912     0.903     0.907       103
+      DRUSEN      0.819     0.739     0.777        92
+      NORMAL      0.959     0.972     0.966       463
+
+    accuracy                          0.930       801
+   macro avg      0.901     0.888     0.894       801
+weighted avg      0.929     0.930     0.929       801
